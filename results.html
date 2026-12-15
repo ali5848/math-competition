@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نتائج المسابقة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>مدرسة الشهيد أحمد العبيدي</h1>
+    <h2>نتائج مسابقة الرياضيات</h2>
+</header>
+
+<main>
+    <section>
+        <h2>مجموع درجات الشعبتين</h2>
+
+        <p id="totalA">الشعبة A: 0 درجة</p>
+        <p id="totalB">الشعبة B: 0 درجة</p>
+
+        <h2 id="winner">الشعبة الفائزة ستظهر هنا</h2>
+    </section>
+</main>
+
+<script>
+const results = JSON.parse(
+    localStorage.getItem("competitionResults") || "[]"
+);
+
+let totalA = 0;
+let totalB = 0;
+
+results.forEach(function(student) {
+    if (student.studentClass === "A") {
+        totalA += student.score;
+    } else if (student.studentClass === "B") {
+        totalB += student.score;
+    }
+});
+
+document.getElementById("totalA").textContent =
+    "الشعبة A: " + totalA + " درجة";
+
+document.getElementById("totalB").textContent =
+    "الشعبة B: " + totalB + " درجة";
+
+let winner = "";
+
+if (totalA > totalB) {
+    winner = "الشعبة A هي الفائزة!";
+} else if (totalB > totalA) {
+    winner = "الشعبة B هي الفائزة!";
+} else {
+    winner = "تعادل بين الشعبتين!";
+}
+
+document.getElementById("winner").textContent = winner;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>المسابقة - مدرسة الشهيد أحمد العبيدي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>مدرسة الشهيد أحمد العبيدي</h1>
+        <p>مسابقة الرياضيات الإلكترونية</p>
+    </header>
+
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">حول المسابقة</a>
+        <a href="competition.html">المسابقة</a>
+        <a href="contact.html">اتصل بنا</a>
+    </nav>
+
+    <main>
+
+        <section>
+            <h2>تسجيل الطالب</h2>
+
+            <label for="studentName">اسم الطالب:</label>
+            <input type="text" id="studentName"
+                   placeholder="أدخل اسمك الثلاثي">
+
+            <br><br>
+
+            <label for="studentClass">اختر الشعبة:</label>
+
+            <select id="studentClass">
+                <option value="A">الشعبة A</option>
+                <option value="B">الشعبة B</option>
+            </select>
+
+            <br><br>
+
+            <button onclick="startCompetition()">
+                ابدأ المسابقة
+            </button>
+        </section>
+
+        <section id="quizSection" hidden>
+
+            <h2>أسئلة الرياضيات</h2>
+
+            <p id="questionNumber"></p>
+
+            <h3 id="questionText"></h3>
+
+            <div id="answers"></div>
+
+            <button id="nextButton" onclick="nextQuestion()">
+                السؤال التالي
+            </button>
+
+        </section>
+
+        <section id="resultSection" hidden>
+
+            <h2>نتيجة المسابقة</h2>
+
+            <p id="studentResult"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>مدرسة الشهيد أحمد العبيدي</p>
+    </footer>
+
+    <script src="js/competition.js"></script>
+
+</body>
+</html>
