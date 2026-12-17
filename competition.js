@@ -30,7 +30,7 @@ function startCompetition() {
 
     const questions = [
         {
-            question: "جد ناتج: ١٠ × ٠,٠٢ = ؟",
+            question: "جد ناتج:  ٠,٠٢ × ١٠ = ؟",
             answer: 0.2
         },
         {
@@ -38,12 +38,12 @@ function startCompetition() {
             answer: 0.00006
         },
         {
-            question: "جد ناتج: ٨ ÷ ٣٢ - ٦ ÷ ٤٨ = ؟",
-            answer: 0.125
+            question: "جد ناتج: ٤٨ ÷  ٦ - ٣٢ ÷ ٨ = ؟",
+            answer: 4
         },
         {
-            question: "جد ناتج: ١٦ - ٧ ÷ ٤٩ = ؟",
-            answer: 111 / 7
+            question: "جد ناتج: ٤٩ ÷ ٧ - ١٦ = ؟",
+            answer: - 9
         },
         {
             question: "ش ÷ ١٠٠ = ٧٠٠، أوجد قيمة ش؟",
@@ -92,12 +92,19 @@ function startCompetition() {
             return;
         }
 
-        const normalized = result
-            .replace(/[٠-٩]/g, digit => "٠١٢٣٤٥٦٧٨٩".indexOf(digit))
-            .replace(/,/g, ".")
-            .replace(/٫/g, ".");
+        let normalized = result
+    .replace(/[٠-٩]/g, digit => "٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+    .replace(/,/g, ".")
+    .replace(/٫/g, ".")
+    .replace(/−/g, "-")
+    .replace(/\s/g, "");
 
-        const studentNumber = Number(normalized);
+// قبول إشارة السالب في بداية العدد أو نهايته
+if (normalized.endsWith("-")) {
+    normalized = "-" + normalized.slice(0, -1);
+}
+
+const studentNumber = Number(normalized);
         const correctNumber = questions[currentQuestion].answer;
 
         if (!Number.isFinite(studentNumber)) {
